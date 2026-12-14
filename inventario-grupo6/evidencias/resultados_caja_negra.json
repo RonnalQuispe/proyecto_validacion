@@ -1,0 +1,494 @@
+[
+ {
+  "sheet": "CU1",
+  "id": "A-001",
+  "nombre": "Verificación de campos en pantalla",
+  "descripcion": "Verificar que los campos del formulario de registro estén en pantalla, con etiquetas legibles y alineados entre sí.",
+  "pre": "Acceso al sistema habilitado. Navegador moderno.",
+  "pasos": [
+   "1) Abrir la pantalla principal del sistema.",
+   "2) Verificar las etiquetas Nombre, Categoría, Precio y Cantidad.",
+   "3) Verificar la alineación entre campos y el botón \"Guardar\"."
+  ],
+  "esperado": [
+   "1) Se muestran los 4 campos con etiquetas legibles.",
+   "2) Los campos están alineados en una misma línea.",
+   "3) El botón \"Guardar\" es visible."
+  ],
+  "refs": "RF-01, RNF-01",
+  "observado": [
+   "Etiquetas visibles: Nombre, Categoría, Precio (USD), Cantidad.",
+   "Los cuatro campos comparten la misma línea base (desviación vertical 0 px).",
+   "Botón \"Guardar\" visible. Título del formulario: \"Registrar producto\"."
+  ],
+  "pasos_ok": [
+   true,
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU1",
+  "id": "A-002",
+  "nombre": "Registro de producto válido",
+  "descripcion": "Registrar un producto con datos válidos (CA-01a).",
+  "pre": "Formulario de registro abierto; inventario vacío.",
+  "pasos": [
+   "1) Ingresar Nombre: Cuaderno, Categoría: Papelería, Precio: 2.50, Cantidad: 10.",
+   "2) Presionar \"Guardar\".",
+   "3) Revisar el listado."
+  ],
+  "esperado": [
+   "1) El sistema muestra mensaje de confirmación en menos de 500 ms (RNF-01).",
+   "2) El listado muestra 1 producto más con los datos exactos.",
+   "3) El formulario queda limpio."
+  ],
+  "refs": "RF-01, CA-01a, RNF-01",
+  "observado": [
+   "Mensaje de confirmación: \"Producto registrado correctamente.\" (aparece en ~79 ms).",
+   "Tabla con 1 fila: ['Cuaderno', 'Papelería', '$2.50', '10'].",
+   "Formulario limpio tras guardar."
+  ],
+  "pasos_ok": [
+   true,
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {
+   "ms": 79
+  }
+ },
+ {
+  "sheet": "CU1",
+  "id": "A-003",
+  "nombre": "Registro con nombre vacío",
+  "descripcion": "Rechazar el alta cuando el nombre está en blanco (CA-01b).",
+  "pre": "Formulario abierto; 1 producto existente.",
+  "pasos": [
+   "1) Dejar Nombre vacío; Categoría: Papelería, Precio: 2.50, Cantidad: 10.",
+   "2) Presionar \"Guardar\"."
+  ],
+  "esperado": [
+   "1) El campo Nombre se resalta con mensaje descriptivo.",
+   "2) El inventario no se modifica."
+  ],
+  "refs": "RF-01, RF-06, CA-01b, CA-06b",
+  "observado": [
+   "Campo \"nombre\" resaltado en rojo con el mensaje: \"El nombre es obligatorio y no puede contener solo espacios.\".",
+   "El inventario conserva 1 registro (sin alteraciones). Mensaje general: \"Corrija los campos marcados.\"."
+  ],
+  "pasos_ok": [
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU1",
+  "id": "A-004",
+  "nombre": "Registro con nombre compuesto solo de espacios",
+  "descripcion": "Rechazar nombres formados únicamente por espacios (RF-06).",
+  "pre": "Formulario abierto; 1 producto existente.",
+  "pasos": [
+   "1) Ingresar 5 espacios en Nombre; Categoría: Papelería, Precio: 2.50, Cantidad: 10.",
+   "2) Presionar \"Guardar\"."
+  ],
+  "esperado": [
+   "1) El campo Nombre se resalta con mensaje descriptivo.",
+   "2) El inventario no se modifica."
+  ],
+  "refs": "RF-06, CA-06b",
+  "observado": [
+   "Campo \"nombre\" resaltado en rojo con el mensaje: \"El nombre es obligatorio y no puede contener solo espacios.\".",
+   "El inventario conserva 1 registro (sin alteraciones). Mensaje general: \"Corrija los campos marcados.\"."
+  ],
+  "pasos_ok": [
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU1",
+  "id": "A-005",
+  "nombre": "Registro con precio y cantidad negativos",
+  "descripcion": "Rechazar números negativos (RF-06, valores límite).",
+  "pre": "Formulario abierto; 1 producto existente.",
+  "pasos": [
+   "1) Ingresar Nombre: Regla, Categoría: Papelería, Precio: -1, Cantidad: -3.",
+   "2) Presionar \"Guardar\"."
+  ],
+  "esperado": [
+   "1) Se resaltan Precio y Cantidad con mensajes contextuales.",
+   "2) El inventario no se modifica."
+  ],
+  "refs": "RF-06, CA-06b",
+  "observado": [
+   "Campo \"precio\" resaltado en rojo con el mensaje: \"El precio no puede ser negativo.\".",
+   "Campo \"cantidad\" resaltado en rojo con el mensaje: \"La cantidad no puede ser negativa.\".",
+   "El inventario conserva 1 registro (sin alteraciones). Mensaje general: \"Corrija los campos marcados.\"."
+  ],
+  "pasos_ok": [
+   true,
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU1",
+  "id": "A-006",
+  "nombre": "Registro con valores no numéricos",
+  "descripcion": "Rechazar texto en precio y decimales en cantidad (RF-06).",
+  "pre": "Formulario abierto; 1 producto existente.",
+  "pasos": [
+   "1) Ingresar Nombre: Regla, Categoría: Papelería, Precio: abc, Cantidad: 2.5.",
+   "2) Presionar \"Guardar\"."
+  ],
+  "esperado": [
+   "1) Se resaltan Precio y Cantidad con mensajes contextuales.",
+   "2) El inventario no se modifica."
+  ],
+  "refs": "RF-06, CA-06b",
+  "observado": [
+   "Campo \"precio\" resaltado en rojo con el mensaje: \"El precio debe ser un número decimal válido.\".",
+   "Campo \"cantidad\" resaltado en rojo con el mensaje: \"La cantidad debe ser un número entero.\".",
+   "El inventario conserva 1 registro (sin alteraciones). Mensaje general: \"Corrija los campos marcados.\"."
+  ],
+  "pasos_ok": [
+   true,
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU2",
+  "id": "C-001",
+  "nombre": "Consulta con productos existentes",
+  "descripcion": "Visualizar el listado con datos íntegros (CA-02a).",
+  "pre": "2 productos registrados.",
+  "pasos": [
+   "1) Abrir la pantalla principal / presionar \"Ver inventario\".",
+   "2) Revisar la tabla."
+  ],
+  "esperado": [
+   "1) Se muestra la vista Inventario.",
+   "2) Cada producto muestra nombre, categoría, precio y stock exactos."
+  ],
+  "refs": "RF-02, CA-02a",
+  "observado": [
+   "Se muestra la vista \"Inventario\".",
+   "La tabla lista 2 productos íntegros: [['Cuaderno', 'Papelería', '$2.50', '10'], ['Jabón', 'Aseo', '$1.20', '30']]."
+  ],
+  "pasos_ok": [
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU2",
+  "id": "C-002",
+  "nombre": "Consulta con inventario vacío",
+  "descripcion": "Mostrar mensaje de estado vacío (CA-02b).",
+  "pre": "Base de datos sin productos.",
+  "pasos": [
+   "1) Abrir la pantalla principal."
+  ],
+  "esperado": [
+   "1) Se muestra \"Inventario vacío.\" y no se presenta tabla."
+  ],
+  "refs": "RF-02, CA-02b",
+  "observado": [
+   "Mensaje de estado vacío: \"Inventario vacío.\".",
+   "La tabla de productos no se muestra."
+  ],
+  "pasos_ok": [
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU2",
+  "id": "C-003",
+  "nombre": "Consulta con fallo de lectura",
+  "descripcion": "Comunicar un error explícito sin enmascararlo como vacío (CA-02c).",
+  "pre": "Base de datos inaccesible (ruta inexistente).",
+  "pasos": [
+   "1) Abrir la pantalla principal con la base de datos inaccesible."
+  ],
+  "esperado": [
+   "1) Se muestra un mensaje de error claro.",
+   "2) No se muestra \"Inventario vacío\".",
+   "3) No se exponen detalles técnicos del motor."
+  ],
+  "refs": "RF-02, CA-02c, RNF-03",
+  "observado": [
+   "Mensaje de error explícito: \"No se pudo acceder al inventario. Intente nuevamente.\".",
+   "El fallo no se enmascara como \"Inventario vacío\".",
+   "El mensaje no expone detalles internos del motor de base de datos."
+  ],
+  "pasos_ok": [
+   true,
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU3",
+  "id": "U-001",
+  "nombre": "Actualización exitosa del precio",
+  "descripcion": "Modificar precio de $2.50 a $3.00 (CA-03a).",
+  "pre": "2 productos registrados.",
+  "pasos": [
+   "1) Presionar \"Editar\" en Cuaderno.",
+   "2) Cambiar Precio a 3.00 y presionar \"Guardar\"."
+  ],
+  "esperado": [
+   "1) El formulario carga los datos actuales.",
+   "2) Mensaje de éxito y precio actualizado.",
+   "3) Solo se modifica ese producto."
+  ],
+  "refs": "RF-03, CA-03a",
+  "observado": [
+   "Formulario en modo \"Editar producto\" con datos actuales: Cuaderno, Papelería, 2.5, 10.",
+   "Mensaje: \"Producto actualizado correctamente.\".",
+   "Fila editada: ['Cuaderno', 'Papelería', '$3.00', '10'] (nombre, categoría y stock intactos).",
+   "Otro producto sin cambios: ['Jabón', 'Aseo', '$1.20', '30']."
+  ],
+  "pasos_ok": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU3",
+  "id": "U-002",
+  "nombre": "Actualización con datos inválidos",
+  "descripcion": "Bloquear edición con precio \"abc\" (CA-03b).",
+  "pre": "2 productos registrados.",
+  "pasos": [
+   "1) Presionar \"Editar\" en Cuaderno.",
+   "2) Ingresar Precio: abc y presionar \"Guardar\".",
+   "3) Cancelar la edición y revisar la tabla."
+  ],
+  "esperado": [
+   "1) Rechazo inmediato con mensaje en el campo.",
+   "2) Los valores previos se mantienen."
+  ],
+  "refs": "RF-03, RF-06, CA-03b",
+  "observado": [
+   "Rechazo inmediato con mensaje en el campo precio: \"El precio debe ser un número decimal válido.\".",
+   "Tras cancelar, el producto conserva sus valores previos: ['Cuaderno', 'Papelería', '$2.50', '10']."
+  ],
+  "pasos_ok": [
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU3",
+  "id": "U-003",
+  "nombre": "Actualización de producto eliminado concurrentemente",
+  "descripcion": "Notificar la inexistencia del registro (CA-03c).",
+  "pre": "Producto abierto en edición y eliminado desde otra sesión.",
+  "pasos": [
+   "1) Presionar \"Editar\" en Cuaderno.",
+   "2) Eliminar ese producto desde otra sesión.",
+   "3) Presionar \"Guardar\" con un nuevo precio."
+  ],
+  "esperado": [
+   "1) El sistema notifica que el producto ya no existe.",
+   "2) El listado se actualiza."
+  ],
+  "refs": "RF-03, CA-03c",
+  "observado": [
+   "Mensaje: \"El producto ya no existe en el inventario.\".",
+   "El listado se refresca y no reaparece el producto eliminado: [['Jabón', 'Aseo', '$1.20', '30']]."
+  ],
+  "pasos_ok": [
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU4",
+  "id": "E-001",
+  "nombre": "Eliminación con confirmación",
+  "descripcion": "Eliminar un producto previa confirmación modal (CA-04a).",
+  "pre": "2 productos registrados.",
+  "pasos": [
+   "1) Presionar \"Eliminar\" en Cuaderno.",
+   "2) Confirmar en el diálogo modal."
+  ],
+  "esperado": [
+   "1) Se muestra un diálogo de confirmación.",
+   "2) Mensaje de éxito.",
+   "3) El producto ya no figura; el otro permanece."
+  ],
+  "refs": "RF-04, CA-04a",
+  "observado": [
+   "Diálogo modal visible: \"¿Eliminar definitivamente el producto \"Cuaderno\"?\".",
+   "Mensaje: \"Producto eliminado correctamente.\".",
+   "El producto eliminado ya no figura; el otro permanece: [['Jabón', 'Aseo', '$1.20', '30']]."
+  ],
+  "pasos_ok": [
+   true,
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU4",
+  "id": "E-002",
+  "nombre": "Cancelación de la eliminación",
+  "descripcion": "No eliminar si el administrador cancela el diálogo.",
+  "pre": "2 productos registrados.",
+  "pasos": [
+   "1) Presionar \"Eliminar\" en Cuaderno.",
+   "2) Presionar \"Cancelar\" en el diálogo."
+  ],
+  "esperado": [
+   "1) El diálogo se cierra.",
+   "2) El inventario conserva los 2 productos."
+  ],
+  "refs": "RF-04",
+  "observado": [
+   "El diálogo se cierra al cancelar.",
+   "El inventario conserva 2 productos."
+  ],
+  "pasos_ok": [
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU4",
+  "id": "E-003",
+  "nombre": "Eliminación de un registro inexistente",
+  "descripcion": "Informar si el registro ya no existe al confirmar (CA-04b).",
+  "pre": "Diálogo abierto y producto eliminado desde otra sesión.",
+  "pasos": [
+   "1) Presionar \"Eliminar\" en Cuaderno.",
+   "2) Eliminar ese producto desde otra sesión.",
+   "3) Confirmar en el diálogo."
+  ],
+  "esperado": [
+   "1) El sistema informa que el producto ya no existe.",
+   "2) El listado se actualiza sin errores."
+  ],
+  "refs": "RF-04, CA-04b",
+  "observado": [
+   "Mensaje: \"El producto ya no existe en el inventario.\".",
+   "El listado se actualiza sin errores de página."
+  ],
+  "pasos_ok": [
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU5",
+  "id": "B-001",
+  "nombre": "Filtro de bajo stock en el umbral",
+  "descripcion": "Listar exactamente los productos con stock 4 y 5 con umbral 5 (CA-05a).",
+  "pre": "Umbral = 5. Productos con stock 4, 5 y 6.",
+  "pasos": [
+   "1) Presionar \"Ver bajo stock\".",
+   "2) Revisar la lista."
+  ],
+  "esperado": [
+   "1) Se muestra la vista de bajo stock.",
+   "2) Se listan exactamente los productos con stock 4 y 5.",
+   "3) El producto con stock 6 no aparece."
+  ],
+  "refs": "RF-05, CA-05a, DP-01",
+  "observado": [
+   "Se muestra la vista \"Productos con bajo stock\".",
+   "Con umbral 5 y stocks 4, 5 y 6 se listan exactamente: [('Producto A', '4'), ('Producto B', '5')].",
+   "El producto con stock 6 (sobre el umbral) no aparece."
+  ],
+  "pasos_ok": [
+   true,
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU5",
+  "id": "B-002",
+  "nombre": "Bajo stock sin coincidencias",
+  "descripcion": "Notificar ausencia de alertas (CA-05b).",
+  "pre": "Un producto con stock 6; umbral = 5.",
+  "pasos": [
+   "1) Presionar \"Ver bajo stock\"."
+  ],
+  "esperado": [
+   "1) Se notifica la ausencia de alertas.",
+   "2) Se indica el estado vacío de la vista."
+  ],
+  "refs": "RF-05, CA-05b",
+  "observado": [
+   "Mensaje: \"No hay alertas de bajo stock.\".",
+   "Estado de la vista: \"No hay productos con bajo stock.\"."
+  ],
+  "pasos_ok": [
+   true,
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ },
+ {
+  "sheet": "CU5",
+  "id": "B-003",
+  "nombre": "Producto eliminado deja de figurar en alertas",
+  "descripcion": "Verificar la postcondición de RF-04 sobre RF-05.",
+  "pre": "Productos con stock 4 y 5; vista de bajo stock abierta.",
+  "pasos": [
+   "1) Eliminar el producto con stock 4 (CU-04).",
+   "2) Revisar la lista de bajo stock."
+  ],
+  "esperado": [
+   "1) La alerta lista solo el producto restante."
+  ],
+  "refs": "RF-04, RF-05",
+  "observado": [
+   "Tras eliminar \"Producto A\" (CU-04) la alerta lista solo: ['Producto B']."
+  ],
+  "pasos_ok": [
+   true
+  ],
+  "cumple": true,
+  "extra": {}
+ }
+]

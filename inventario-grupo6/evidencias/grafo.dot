@@ -1,0 +1,19 @@
+digraph G {
+  rankdir=TB; nodesep=0.45; ranksep=0.42; dpi=170;
+  node [fontname="Helvetica", fontsize=11, shape=circle, width=0.5, fixedsize=true, style=filled, fillcolor="#eef2f7", color="#1d3557"];
+  edge [fontname="Helvetica", fontsize=10, color="#1d3557"];
+  n2 [shape=diamond, width=0.75, height=0.75, fillcolor="#ffe8b0"]; n4 [shape=diamond, width=0.75, height=0.75, fillcolor="#ffe8b0"];
+  n7 [shape=diamond, width=0.75, height=0.75, fillcolor="#ffe8b0"]; n9 [shape=diamond, width=0.75, height=0.75, fillcolor="#ffe8b0"];
+  n12 [shape=diamond, width=0.75, height=0.75, fillcolor="#ffe8b0"]; n14 [shape=diamond, width=0.75, height=0.75, fillcolor="#ffe8b0"];
+  n1 [label="1"]; n2 [label="2"]; n3 [label="3"]; n4 [label="4"]; n5 [label="5"]; n6 [label="6"]; n7 [label="7"]; n8 [label="8"];
+  n9 [label="9"]; n10 [label="10"]; n11 [label="11"]; n12 [label="12"]; n13 [label="13"]; n14 [label="14"]; n15 [label="15"]; n16 [label="16", fillcolor="#c9e7d2"];
+  n1->n2;
+  n2->n3 [label=" V"]; n2->n4 [label=" F"]; n3->n4;
+  n4->n5 [label=" V"]; n4->n6 [label=" F"]; n5->n6;
+  n6->n7;
+  n7->n8 [label=" V"]; n7->n9 [label=" F"]; n8->n11;
+  n9->n10 [label=" V"]; n9->n11 [label=" F"]; n10->n11;
+  n11->n12;
+  n12->n13 [label=" V"]; n12->n14 [label=" F"]; n13->n16;
+  n14->n15 [label=" V"]; n14->n16 [label=" F"]; n15->n16;
+}

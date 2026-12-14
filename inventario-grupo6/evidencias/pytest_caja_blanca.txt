@@ -1,0 +1,38 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/inventario
+plugins: anyio-4.15.1, platformdirs-4.13.5, cov-7.1.0
+collecting ... collected 21 items
+
+tests/test_caja_blanca.py::test_CB01_todo_valido_D1F_D2F_D3F_D4F_D5F_D6F PASSED [  4%]
+tests/test_caja_blanca.py::test_CB02_nombre_solo_espacios_D1V PASSED     [  9%]
+tests/test_caja_blanca.py::test_CB03_categoria_vacia_D2V PASSED          [ 14%]
+tests/test_caja_blanca.py::test_CB04_precio_no_numerico_D3V PASSED       [ 19%]
+tests/test_caja_blanca.py::test_CB05_precio_negativo_D3F_D4V PASSED      [ 23%]
+tests/test_caja_blanca.py::test_CB06_cantidad_no_entera_D5V PASSED       [ 28%]
+tests/test_caja_blanca.py::test_CB07_cantidad_negativa_D5F_D6V PASSED    [ 33%]
+tests/test_caja_blanca.py::test_CB08_limites_cero_son_validos PASSED     [ 38%]
+tests/test_caja_blanca.py::test_CB09_todos_invalidos_acumula_cuatro_errores PASSED [ 42%]
+tests/test_caja_blanca.py::test_CB10_precio_no_finito_o_tipo_invalido[nan] PASSED [ 47%]
+tests/test_caja_blanca.py::test_CB10_precio_no_finito_o_tipo_invalido[inf] PASSED [ 52%]
+tests/test_caja_blanca.py::test_CB10_precio_no_finito_o_tipo_invalido[True] PASSED [ 57%]
+tests/test_caja_blanca.py::test_CB10_precio_no_finito_o_tipo_invalido[None] PASSED [ 61%]
+tests/test_caja_blanca.py::test_CB10_precio_no_finito_o_tipo_invalido[] PASSED [ 66%]
+tests/test_caja_blanca.py::test_CB11_cantidad_tipo_invalido[True] PASSED [ 71%]
+tests/test_caja_blanca.py::test_CB11_cantidad_tipo_invalido[None] PASSED [ 76%]
+tests/test_caja_blanca.py::test_CB11_cantidad_tipo_invalido[3.5] PASSED  [ 80%]
+tests/test_caja_blanca.py::test_CB11_cantidad_tipo_invalido[] PASSED     [ 85%]
+tests/test_caja_blanca.py::test_CB11_cantidad_tipo_invalido[1e3] PASSED  [ 90%]
+tests/test_caja_blanca.py::test_CB12_cantidad_entera_numerica_valida PASSED [ 95%]
+tests/test_caja_blanca.py::test_CB13_nombre_no_texto PASSED              [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.13.18-final-0 _______________
+
+Name              Stmts   Miss Branch BrPart  Cover   Missing
+-------------------------------------------------------------
+validaciones.py      38      0     20      0   100%
+-------------------------------------------------------------
+TOTAL                38      0     20      0   100%
+============================== 21 passed in 0.14s ==============================

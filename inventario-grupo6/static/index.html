@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gestión de Inventario - Tienda</title>
+<style>
+ body{font-family:Arial,Helvetica,sans-serif;margin:0;background:#f4f6f8;color:#1f2933}
+ header{background:#1d3557;color:#fff;padding:14px 24px}
+ main{max-width:980px;margin:20px auto;padding:0 16px}
+ section{background:#fff;border-radius:8px;padding:16px 20px;margin-bottom:18px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+ h2{margin:0 0 12px;font-size:18px}
+ .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+ label{display:block;font-size:13px;font-weight:bold;margin-bottom:4px}
+ input{width:100%;box-sizing:border-box;padding:8px;border:1px solid #9aa5b1;border-radius:4px}
+ input.invalido{border-color:#c62828;background:#fdecea}
+ .err{color:#c62828;font-size:12px;min-height:16px;display:block;margin-top:2px}
+ button{padding:8px 14px;border:0;border-radius:4px;cursor:pointer;font-size:14px}
+ .primario{background:#1d3557;color:#fff}.sec{background:#d9e2ec}.peligro{background:#c62828;color:#fff}
+ #mensaje{padding:10px 14px;border-radius:4px;margin-bottom:14px;display:none}
+ #mensaje.ok{display:block;background:#e3f6e8;color:#1b5e20}
+ #mensaje.warn{display:block;background:#fff4d6;color:#7a5200}
+ #mensaje.error{display:block;background:#fdecea;color:#b71c1c}
+ table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #e4e7eb;text-align:left}
+ th{background:#e9eef3} tr.critico td{background:#fff0f0}
+ .acciones{display:flex;gap:6px}
+ dialog{border:0;border-radius:8px;padding:20px;box-shadow:0 4px 20px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<header><h1 style="margin:0;font-size:20px">Sistema de Gestión de Inventario</h1></header>
+<main>
+ <div id="mensaje" role="status" data-testid="mensaje"></div>
+ <section>
+  <h2 id="titulo-form">Registrar producto</h2>
+  <form id="form" novalidate>
+   <div class="grid">
+    <div><label for="nombre">Nombre</label><input id="nombre" autocomplete="off"><span class="err" id="err-nombre"></span></div>
+    <div><label for="categoria">Categoría</label><input id="categoria" autocomplete="off"><span class="err" id="err-categoria"></span></div>
+    <div><label for="precio">Precio (USD)</label><input id="precio" autocomplete="off"><span class="err" id="err-precio"></span></div>
+    <div><label for="cantidad">Cantidad</label><input id="cantidad" autocomplete="off"><span class="err" id="err-cantidad"></span></div>
+   </div>
+   <div style="margin-top:12px;display:flex;gap:8px">
+    <button type="submit" class="primario" id="btn-guardar">Guardar</button>
+    <button type="button" class="sec" id="btn-cancelar" hidden>Cancelar edición</button>
+   </div>
+  </form>
+ </section>
+ <section>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+   <h2 id="titulo-vista" style="margin:0">Inventario</h2>
+   <div style="display:flex;gap:8px">
+    <button class="sec" id="btn-todos">Ver inventario</button>
+    <button class="sec" id="btn-bajo-stock">Ver bajo stock</button>
+   </div>
+  </div>
+  <p id="estado-vacio" hidden></p>
+  <table id="tabla-productos"><thead><tr><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Alerta de stock</th><th>Acciones</th></tr></thead><tbody></tbody></table>
+ </section>
+</main>
+<dialog id="dlg-eliminar">
+ <p id="dlg-texto"></p>
+ <div style="display:flex;gap:8px;justify-content:flex-end">
+  <button class="sec" id="btn-cancelar-eliminar">Cancelar</button>
+  <button class="peligro" id="btn-confirmar-eliminar">Eliminar</button>
+ </div>
+</dialog>
+<script>
+const $ = (id) => document.getElementById(id);
+const CAMPOS = ["nombre", "categoria", "precio", "cantidad"];
+let editandoId = null, vista = "todos", eliminarId = null, cache = [];
+
+function mostrarMensaje(texto, tipo) {
+  const m = $("mensaje"); m.textContent = texto; m.className = tipo;
+}
+function limpiarErrores() {
+  CAMPOS.forEach(c => { $("err-" + c).textContent = ""; $(c).classList.remove("invalido"); });
+}
+function marcarErrores(errores) {
+  Object.entries(errores).forEach(([c, msg]) => {
+    $("err-" + c).textContent = msg; $(c).classList.add("invalido");
+  });
+}
+async function api(url, opciones) {
+  const r = await fetch(url, opciones);
+  let cuerpo = {};
+  try { cuerpo = await r.json(); } catch (e) { cuerpo = {error: "Respuesta inválida del servidor."}; }
+  return {ok: r.ok, status: r.status, cuerpo};
+}
+function pintar(productos, umbral) {
+  const tbody = document.querySelector("#tabla-productos tbody");
+  tbody.innerHTML = "";
+  const vacio = $("estado-vacio");
+  if (productos.length === 0) {
+    vacio.hidden = false;
+    vacio.textContent = vista === "bajo" ? "No hay productos con bajo stock." : "Inventario vacío.";
+    $("tabla-productos").hidden = true; return;
+  }
+  vacio.hidden = true; $("tabla-productos").hidden = false;
+  productos.forEach(p => {
+    const tr = document.createElement("tr"); tr.dataset.id = p.id;
+    if (p.cantidad <= umbral) tr.classList.add("critico");
+    [p.nombre, p.categoria, "$" + Number(p.precio).toFixed(2), p.cantidad, p.alertaStock].forEach(v => {
+      const td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+    });
+    const td = document.createElement("td"); td.className = "acciones";
+    const be = document.createElement("button"); be.textContent = "Editar"; be.className = "sec btn-editar";
+    be.onclick = () => iniciarEdicion(p);
+    const bd = document.createElement("button"); bd.textContent = "Eliminar"; bd.className = "peligro btn-eliminar";
+    bd.onclick = () => pedirEliminar(p);
+    td.append(be, bd); tr.appendChild(td); tbody.appendChild(tr);
+  });
+}
+async function cargar() {
+  const url = vista === "bajo" ? "/api/productos/bajo-stock" : "/api/productos";
+  $("titulo-vista").textContent = vista === "bajo" ? "Productos con bajo stock" : "Inventario";
+  const r = await api(url);
+  if (!r.ok) {
+    document.querySelector("#tabla-productos tbody").innerHTML = "";
+    $("tabla-productos").hidden = true; $("estado-vacio").hidden = true;
+    mostrarMensaje(r.cuerpo.error || "Error al leer el inventario.", "error"); return false;
+  }
+  cache = r.cuerpo.productos; pintar(cache, r.cuerpo.umbral);
+  if (vista === "bajo" && cache.length === 0) mostrarMensaje("No hay alertas de bajo stock.", "warn");
+  return true;
+}
+function iniciarEdicion(p) {
+  editandoId = p.id; limpiarErrores();
+  CAMPOS.forEach(c => $(c).value = p[c]);
+  $("titulo-form").textContent = "Editar producto"; $("btn-cancelar").hidden = false;
+}
+function terminarEdicion() {
+  editandoId = null; CAMPOS.forEach(c => $(c).value = "");
+  $("titulo-form").textContent = "Registrar producto"; $("btn-cancelar").hidden = true;
+}
+$("btn-cancelar").onclick = () => { terminarEdicion(); limpiarErrores(); };
+$("form").onsubmit = async (e) => {
+  e.preventDefault(); limpiarErrores();
+  const datos = {}; CAMPOS.forEach(c => datos[c] = $(c).value);
+  const url = editandoId ? "/api/productos/" + editandoId : "/api/productos";
+  const r = await api(url, {method: editandoId ? "PUT" : "POST",
+    headers: {"Content-Type": "application/json"}, body: JSON.stringify(datos)});
+  if (r.ok) { mostrarMensaje(r.cuerpo.mensaje, "ok"); terminarEdicion(); await cargar(); return; }
+  if (r.status === 400) { marcarErrores(r.cuerpo.errores); mostrarMensaje("Corrija los campos marcados.", "warn"); return; }
+  mostrarMensaje(r.cuerpo.error || "Error inesperado.", "error");
+  if (r.status === 404) { terminarEdicion(); await cargar(); }
+};
+function pedirEliminar(p) {
+  eliminarId = p.id;
+  $("dlg-texto").textContent = "¿Eliminar definitivamente el producto \"" + p.nombre + "\"?";
+  $("dlg-eliminar").showModal();
+}
+$("btn-cancelar-eliminar").onclick = () => $("dlg-eliminar").close();
+$("btn-confirmar-eliminar").onclick = async () => {
+  $("dlg-eliminar").close();
+  const r = await api("/api/productos/" + eliminarId, {method: "DELETE"});
+  mostrarMensaje(r.ok ? r.cuerpo.mensaje : (r.cuerpo.error || "Error inesperado."), r.ok ? "ok" : "error");
+  await cargar();
+};
+$("btn-todos").onclick = () => { vista = "todos"; mostrarMensaje("", ""); cargar(); };
+$("btn-bajo-stock").onclick = () => { vista = "bajo"; mostrarMensaje("", ""); cargar(); };
+cargar();
+</script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+ "A-001": "Ejecutado en Chromium (Playwright). Alineación vertical 0 px entre los 4 campos. Sin hallazgos.",
+ "A-002": "Alta correcta. Confirmación en pantalla medida en ~79 ms, dentro del límite de 500 ms de RNF-01. El formulario se limpia tras guardar.",
+ "A-003": "Validación RF-06 correcta: campo resaltado en rojo, mensaje junto al campo y sin cambios en la base de datos.",
+ "A-004": "Se rechaza la cadena de espacios (trim); validación consistente con RF-06.",
+ "A-005": "Se rechazan ambos valores negativos a la vez; mensajes específicos por campo (\"no puede ser negativo/a\").",
+ "A-006": "Se rechazan \"abc\" (precio) y \"2.5\" (cantidad entera). Mensajes específicos por campo.",
+ "C-001": "Datos íntegros y orden por id. Sin hallazgos.",
+ "C-002": "Estado vacío correcto; la tabla se oculta.",
+ "C-003": "Se simuló BD inaccesible con ruta inexistente. Error HTTP 500 controlado y mensaje legible; no se expone SQLite (RNF-03).",
+ "U-001": "Solo cambia el producto editado; nombre, categoría y stock se conservan (CA-03a).",
+ "U-002": "Rechazo en el campo precio; al cancelar la edición el registro conserva $2.50 (CA-03b).",
+ "U-003": "Se simuló la eliminación concurrente con una llamada DELETE a la API. El servidor responde 404 y la interfaz refresca el listado (CA-03c).",
+ "E-001": "Diálogo modal mostrado antes de eliminar (confirmación explícita). Eliminación definitiva sin afectar otros registros (CA-04a).",
+ "E-002": "Cancelar no genera ningún cambio en la base de datos.",
+ "E-003": "Eliminación concurrente simulada con DELETE a la API; el sistema informa que el producto ya no existe (CA-04b).",
+ "B-001": "Prueba de frontera: stock 5 (= umbral) se incluye y stock 6 se excluye (CA-05a). Observación: el umbral 5 es un supuesto, pues DP-01 está pendiente de acuerdo con el administrador.",
+ "B-002": "Se muestra mensaje de aviso y estado vacío de la vista (CA-05b).",
+ "B-003": "Coherencia entre RF-04 y RF-05: el producto eliminado sale de la vista de alertas."
+}

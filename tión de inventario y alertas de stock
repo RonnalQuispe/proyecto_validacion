@@ -1,0 +1,40 @@
+ inventario-grupo6/README.md                        |  20 [32m+[m
+ .../__pycache__/alerta_stock.cpython-314.pyc       | Bin [31m0[m -> [32m3404[m bytes
+ inventario-grupo6/__pycache__/app.cpython-314.pyc  | Bin [31m0[m -> [32m8702[m bytes
+ .../__pycache__/validaciones.cpython-314.pyc       | Bin [31m0[m -> [32m2642[m bytes
+ inventario-grupo6/alerta_stock.py                  |  86 [32m++++[m
+ inventario-grupo6/alerta_stock_demo.py             |  23 [32m+[m
+ inventario-grupo6/app.py                           | 151 [32m+++++++[m
+ inventario-grupo6/casos_uso.py                     |  52 [32m+++[m
+ inventario-grupo6/ejecutar_caja_negra.py           | 277 [32m++++++++++++[m
+ .../evidencias/CU1_A001_campos_en_pantalla.png     | Bin [31m0[m -> [32m41980[m bytes
+ .../evidencias/CU1_A002_registro_valido.png        | Bin [31m0[m -> [32m55517[m bytes
+ .../evidencias/CU1_A003_nombre_vacio.png           | Bin [31m0[m -> [32m61932[m bytes
+ .../evidencias/CU1_A004_nombre_espacios.png        | Bin [31m0[m -> [32m61932[m bytes
+ .../evidencias/CU1_A005_valores_negativos.png      | Bin [31m0[m -> [32m61939[m bytes
+ .../evidencias/CU1_A006_valores_no_numericos.png   | Bin [31m0[m -> [32m63367[m bytes
+ inventario-grupo6/evidencias/CU2_C001_listado.png  | Bin [31m0[m -> [32m55875[m bytes
+ .../evidencias/CU2_C002_inventario_vacio.png       | Bin [31m0[m -> [32m41980[m bytes
+ .../evidencias/CU2_C003_error_lectura.png          | Bin [31m0[m -> [32m44994[m bytes
+ .../evidencias/CU3_U001a_formulario_edicion.png    | Bin [31m0[m -> [32m60379[m bytes
+ .../evidencias/CU3_U001b_precio_actualizado.png    | Bin [31m0[m -> [32m61151[m bytes
+ .../evidencias/CU3_U002_edicion_invalida.png       | Bin [31m0[m -> [32m60552[m bytes
+ .../evidencias/CU3_U003_producto_inexistente.png   | Bin [31m0[m -> [32m54903[m bytes
+ .../evidencias/CU4_E001a_confirmacion.png          | Bin [31m0[m -> [32m61933[m bytes
+ .../evidencias/CU4_E001b_eliminado.png             | Bin [31m0[m -> [32m54365[m bytes
+ .../evidencias/CU4_E003_ya_eliminado.png           | Bin [31m0[m -> [32m54903[m bytes
+ .../evidencias/CU5_B001_bajo_stock.png             | Bin [31m0[m -> [32m57964[m bytes
+ .../evidencias/CU5_B002_sin_alertas.png            | Bin [31m0[m -> [32m49143[m bytes
+ inventario-grupo6/evidencias/dibujar_grafo.py      |  32 [32m++[m
+ inventario-grupo6/evidencias/grafo.dot             |  19 [32m+[m
+ inventario-grupo6/evidencias/grafo_flujo.png       | Bin [31m0[m -> [32m106261[m bytes
+ inventario-grupo6/evidencias/obs.json              |  20 [32m+[m
+ .../evidencias/pytest_caja_blanca.txt              |  38 [32m++[m
+ .../evidencias/resultados_caja_negra.json          | 494 [32m+++++++++++++++++++++[m
+ inventario-grupo6/static/index.html                | 165 [32m+++++++[m
+ .../test_alerta_stock.cpython-314-pytest-9.2.0.pyc | Bin [31m0[m -> [32m19292[m bytes
+ .../test_caja_blanca.cpython-314-pytest-9.2.0.pyc  | Bin [31m0[m -> [32m18343[m bytes
+ inventario-grupo6/tests/test_alerta_stock.py       | 110 [32m+++++[m
+ inventario-grupo6/tests/test_caja_blanca.py        |  58 [32m+++[m
+ inventario-grupo6/validaciones.py                  |  51 [32m+++[m
+ 39 files changed, 1596 insertions(+)
